@@ -15,9 +15,11 @@ updates:
     cooldown:
       default-days: 10
     ignore:
-      # Keep the build image on the Temurin 25 LTS line; don't bump to 26+.
+      # Keep the build image on the Temurin 25 LTS line; don't bump to 26+,
+      # while still allowing Maven 4 on Temurin 25.
+      # Dependabot parses 3-eclipse-temurin-25 as 3.25 and 3-eclipse-temurin-27 as 3.27.
       - dependency-name: "maven"
-        update-types: ["version-update:semver-major"]
+        versions: [">= 3.26, < 4.0", ">= 4.26"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
